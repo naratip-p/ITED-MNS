@@ -23,8 +23,8 @@
   <style>
     :root {
       --bg: #eef4fa;
-      --glass: rgba(255, 255, 255, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.94);
       --text: #1e293b;
       --muted: #64748b;
       --navy: #0f2544;
@@ -56,67 +56,59 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand img {
-      width: 46px; height: 46px; border-radius: 14px; object-fit: cover;
-      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.2); background: var(--navy);
+      width: 44px; height: 44px; border-radius: 13px; object-fit: cover;
+      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.18); background: var(--navy);
     }
-    .brand-title { font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
+    .brand-title { font-size: 1.12rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
     .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
     .nav-pills { display: flex; background: #f1f5f9; padding: 4px; border-radius: 999px; gap: 4px; flex-wrap: wrap; }
     .nav-btn {
-      border: none; background: transparent; padding: 8px 16px; border-radius: 999px;
+      border: none; background: transparent; padding: 8px 18px; border-radius: 999px;
       font-size: 0.88rem; font-weight: 500; color: var(--muted); cursor: pointer; transition: 0.2s;
     }
-    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28); }
 
-    .user-area { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
       width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e2e8f0;
-      background: #fff; cursor: pointer; font-size: 1rem; display: grid; place-items: center; transition: 0.2s;
+      background: #fff; cursor: pointer; display: grid; place-items: center; transition: 0.25s; color: var(--navy);
     }
     .icon-btn:hover { background: #f8fafc; transform: rotate(90deg); }
-    .user-pill {
-      display: flex; align-items: center; gap: 10px; background: #fff;
-      padding: 5px 14px 5px 6px; border-radius: 999px; border: 1px solid #e2e8f0;
-    }
-    .user-avatar {
-      width: 32px; height: 32px; border-radius: 50%; background: var(--primary);
-      color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 0.85rem;
-    }
-    .user-name { font-size: 0.84rem; font-weight: 600; line-height: 1.1; }
-    .user-role { font-size: 0.7rem; color: var(--muted); }
 
     /* Hero Cards */
     .hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 20px; }
     .hero-card {
-      border-radius: var(--radius); padding: 24px 26px; color: #fff; cursor: pointer;
+      border-radius: var(--radius); padding: 26px 28px; color: #fff; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1); transition: 0.2s;
+      box-shadow: 0 14px 28px rgba(15, 37, 68, 0.12); transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden; min-height: 144px;
     }
-    .hero-card:hover { transform: translateY(-3px); }
-    .hero-orange { background: linear-gradient(135deg, var(--orange-1), var(--orange-2)); }
-    .hero-green { background: linear-gradient(135deg, var(--green-1), var(--green-2)); }
+    .hero-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(15, 37, 68, 0.16); }
+    .hero-orange { background: linear-gradient(135deg, #ff7a18 0%, #ea580c 100%); }
+    .hero-green { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 76%; }
     .hero-title { font-size: 1.55rem; font-weight: 700; margin-bottom: 6px; }
     .hero-badge {
-      display: inline-block; background: rgba(255,255,255,0.22); padding: 4px 12px;
-      border-radius: 999px; font-size: 0.78rem; margin-bottom: 8px;
+      display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px;
+      border-radius: 999px; font-size: 0.78rem; margin-bottom: 8px; font-weight: 500;
     }
-    .hero-desc { font-size: 0.88rem; opacity: 0.92; }
-    .hero-icon {
-      width: 60px; height: 60px; border-radius: 18px; background: rgba(255,255,255,0.2);
-      display: grid; place-items: center; font-size: 1.9rem; flex-shrink: 0;
+    .hero-desc { font-size: 0.88rem; opacity: 0.94; line-height: 1.45; }
+    .hero-svg {
+      position: absolute; right: 18px; bottom: -10px; width: 118px; height: 118px;
+      color: #ffffff; opacity: 0.95; pointer-events: none; z-index: 1;
     }
 
     /* Quick Category Pills */
     .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
     .cat-pill {
-      background: var(--glass); border: 1px solid #dbe4f0; padding: 8px 15px;
-      border-radius: 999px; font-size: 0.86rem; font-weight: 500; cursor: pointer;
-      display: flex; align-items: center; gap: 6px; transition: 0.2s; color: var(--text);
+      background: var(--glass); border: 1px solid #dbe4f0; padding: 9px 18px;
+      border-radius: 999px; font-size: 0.88rem; font-weight: 500; cursor: pointer;
+      transition: 0.2s; color: var(--text);
     }
-    .cat-pill:hover, .cat-pill.active {
+    .cat-pill:hover { border-color: var(--navy); }
+    .cat-pill.active {
       background: var(--navy); color: #fff; border-color: var(--navy);
-      box-shadow: 0 6px 16px rgba(15, 37, 68, 0.18);
+      box-shadow: 0 6px 16px rgba(15, 37, 68, 0.2);
     }
 
     /* Main Workspace */
@@ -124,7 +116,7 @@
     .panel {
       background: var(--glass); backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border); border-radius: var(--radius);
-      padding: 20px; box-shadow: var(--shadow);
+      padding: 22px; box-shadow: var(--shadow);
     }
     .panel-title {
       font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 14px;
@@ -133,27 +125,50 @@
 
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-group { margin-bottom: 13px; }
-    .form-label { display: block; font-size: 0.83rem; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+    .label-row {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px;
+    }
+    .form-label { display: block; font-size: 0.83rem; font-weight: 500; color: var(--navy); margin-bottom: 0; }
     .form-control {
       width: 100%; padding: 9px 13px; border-radius: 12px; border: 1px solid #cbd5e1;
       background: #fff; font-size: 0.9rem; color: var(--text); outline: none; transition: 0.2s;
     }
     .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-    textarea.form-control { resize: vertical; min-height: 76px; }
+    textarea.form-control { resize: vertical; line-height: 1.45; }
+    textarea.ta-sm { min-height: 58px; }
+    textarea.ta-md { min-height: 82px; }
+
+    /* Per-section Font Size Stepper */
+    .size-ctrl {
+      display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9;
+      padding: 2px 5px; border-radius: 999px; border: 1px solid #e2e8f0;
+    }
+    .size-btn {
+      width: 22px; height: 22px; border-radius: 50%; border: none; background: #fff;
+      color: var(--navy); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .size-btn:hover { background: var(--navy); color: #fff; }
+    .size-val { font-size: 0.74rem; font-weight: 600; color: var(--muted); min-width: 22px; text-align: center; }
 
     .sub-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
-      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1;
-      background: #f8fafc; cursor: pointer; transition: 0.15s;
+      font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #f8fafc; cursor: pointer; transition: 0.15s; color: var(--text);
     }
     .chip:hover { background: #e2e8f0; }
-    .chip-preset { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .chip-preset { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; font-weight: 500; }
     .chip-preset:hover { background: #dbeafe; }
 
     .edit-banner {
       background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
       padding: 8px 12px; border-radius: 12px; font-size: 0.84rem;
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    .done-banner {
+      background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0;
+      padding: 8px 12px; border-radius: 12px; font-size: 0.83rem; font-weight: 500;
+      margin-bottom: 12px;
     }
 
     /* Mode Toggle */
@@ -162,7 +177,7 @@
       padding: 4px; border-radius: 14px; margin-bottom: 12px;
     }
     .mode-btn {
-      border: none; padding: 9px; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
+      border: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
       cursor: pointer; background: transparent; color: var(--muted); transition: 0.2s;
     }
     .mode-btn.active-notice { background: var(--orange-2); color: #fff; }
@@ -174,19 +189,20 @@
     }
     canvas {
       width: 100%; max-width: 440px; height: auto; border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15); background: #fff;
+      box-shadow: 0 12px 28px rgba(15, 37, 68, 0.16); background: #fff;
     }
 
     .btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .btn {
-      border: none; padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 0.86rem;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;
+      border: none; padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-success { background: var(--green-2); color: #fff; }
     .btn-success:hover { background: #065f46; }
     .btn-warning { background: #d97706; color: #fff; }
+    .btn-warning:hover { background: #b45309; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-danger:hover { background: #fecaca; }
     .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
@@ -205,20 +221,32 @@
     .status-pending { background: #ffedd5; color: #c2410c; }
     .status-done { background: #d1fae5; color: #047857; }
 
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
     .stat-card {
       background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px; text-align: center;
     }
     .stat-num { font-size: 2rem; font-weight: 700; color: var(--navy); }
     .stat-label { font-size: 0.85rem; color: var(--muted); }
-    .cat-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 
-    .footer-credit { text-align: center; margin-top: 32px; font-size: 0.85rem; color: var(--muted); }
+    .cat-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .cat-stat-card {
+      border-radius: 18px; padding: 20px 22px; color: #fff; position: relative; overflow: hidden;
+      min-height: 112px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(15, 37, 68, 0.12);
+    }
+    .cat-stat-num { font-size: 2rem; font-weight: 700; line-height: 1.1; position: relative; z-index: 2; }
+    .cat-stat-name { font-size: 0.96rem; font-weight: 600; opacity: 0.95; position: relative; z-index: 2; }
+    .cat-stat-svg {
+      position: absolute; right: 10px; bottom: -8px; width: 84px; height: 84px;
+      color: #ffffff; opacity: 0.92; pointer-events: none; z-index: 1;
+    }
+
+    .footer-credit { text-align: center; margin-top: 34px; font-size: 0.85rem; color: var(--muted); }
     .footer-credit strong { color: var(--navy); }
 
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: var(--navy); color: #fff; padding: 10px 20px; border-radius: 999px;
+      background: var(--navy); color: #fff; padding: 10px 22px; border-radius: 999px;
       font-size: 0.86rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 999;
       opacity: 0; pointer-events: none; transition: 0.3s;
     }
@@ -227,7 +255,8 @@
     @media (max-width: 900px) {
       .workspace, .hero-grid, .form-row-2, .stat-grid { grid-template-columns: 1fr; }
       .topbar { border-radius: 22px; padding: 12px 14px; }
-      .user-pill { display: none; }
+      .hero-content { max-width: 72%; }
+      .hero-svg { width: 96px; height: 96px; right: 10px; }
     }
   </style>
 </head>
@@ -244,41 +273,40 @@
       </div>
 
       <nav class="nav-pills">
-        <button class="nav-btn active" id="tabCreate" onclick="switchTab('create')">+ สร้างประกาศ</button>
+        <button class="nav-btn active" id="tabCreate" onclick="switchTab('create')">สร้างประกาศ</button>
         <button class="nav-btn" id="tabHistory" onclick="switchTab('history')">ประวัติประกาศ</button>
         <button class="nav-btn" id="tabSummary" onclick="switchTab('summary')">สรุปรายงาน</button>
       </nav>
 
-      <div class="user-area">
-        <button class="icon-btn" title="รีเฟรชข้อมูล" onclick="loadHistory()">↻</button>
-        <div class="user-pill">
-          <div class="user-avatar">น</div>
-          <div>
-            <div class="user-name">นราธิป พัฒนาดิสัย</div>
-            <div class="user-role">Developer / Admin</div>
-          </div>
-        </div>
-      </div>
+      <button class="icon-btn" title="รีเฟรชข้อมูล" onclick="loadHistory()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+        </svg>
+      </button>
     </header>
 
     <!-- Hero Cards -->
     <section class="hero-grid">
       <div class="hero-card hero-orange" onclick="openNoticeMode()">
-        <div>
+        <div class="hero-content">
           <div class="hero-title">สร้างประกาศซ่อมบำรุง</div>
           <div class="hero-badge">แจ้งเตือนล่วงหน้า • แผนดำเนินการ</div>
-          <div class="hero-desc">คลิกเพื่อบันทึกและสร้างรูปประกาศแจ้งซ่อมบำรุง / งดจ่ายระบบชั่วคราว</div>
+          <div class="hero-desc">บันทึกและสร้างรูปประกาศแจ้งซ่อมบำรุง หรือแจ้งงดจ่ายระบบชั่วคราว</div>
         </div>
-        <div class="hero-icon">📢</div>
+        <svg class="hero-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 8a3 3 0 0 1 0 6v2a5 5 0 0 0 0-10v2zm-2-4.8L7.4 7H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1.2l1.6 5.2A1 1 0 0 0 7.75 21h1.5a1 1 0 0 0 .95-1.31L8.9 15H9l7 3.8a1 1 0 0 0 1.5-.86V4.06a1 1 0 0 0-1.5-.86z"/>
+        </svg>
       </div>
 
       <div class="hero-card hero-green" onclick="switchTab('history')">
-        <div>
+        <div class="hero-content">
           <div class="hero-title">ดำเนินการเสร็จสิ้น</div>
           <div class="hero-badge">ปิดใบงาน • พร้อมใช้งานตามปกติ</div>
-          <div class="hero-desc">คลิกเพื่อปิดงานจากประวัติเดิม หรือออกใบประกาศพร้อมใช้งานคู่กัน</div>
+          <div class="hero-desc">ปิดงานจากประวัติเดิม หรือออกใบประกาศพร้อมใช้งานคู่กันทันที</div>
         </div>
-        <div class="hero-icon">✅</div>
+        <svg class="hero-svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41 3.18 3.17 6.83-6.83L18.83 8.34l-8.24 8.25z"/>
+        </svg>
       </div>
     </section>
 
@@ -290,8 +318,8 @@
         <!-- Left: Form -->
         <div class="panel">
           <div class="panel-title">
-            <span>กรอกรายละเอียดประกาศ</span>
-            <select id="ratioSelect" class="form-control" style="width:auto; padding:6px 10px; font-size:0.82rem;" onchange="renderCanvas()">
+            <span id="formPanelTitle">กรอกรายละเอียดประกาศ</span>
+            <select id="ratioSelect" class="form-control" style="width:auto; padding:6px 12px; font-size:0.82rem;" onchange="renderCanvas()">
               <option value="3:4">3:4 (LINE / มือถือ)</option>
               <option value="1:1">1:1 (Facebook)</option>
               <option value="16:9">16:9 (จอประชาสัมพันธ์)</option>
@@ -303,51 +331,102 @@
             <button class="chip" onclick="cancelEdit()">ยกเลิกแก้ไข</button>
           </div>
 
-          <!-- Quick Presets -->
-          <div class="form-group">
-            <label class="form-label">คลังข้อความสำเร็จรูป (กดเติมข้อมูลอัตโนมัติ)</label>
+          <div id="doneModeBanner" class="done-banner hidden">
+            กำลังแก้ไขข้อความของ "ใบดำเนินการเสร็จสิ้น" (แก้ได้ทุกช่องโดยไม่กระทบใบแจ้งประกาศเดิม)
+          </div>
+
+          <!-- Quick Presets (Notice Mode Only) -->
+          <div class="form-group" id="presetGroup">
+            <label class="form-label" style="margin-bottom:5px;">คลังข้อความสำเร็จรูป (กดเติมข้อมูลอัตโนมัติ)</label>
             <div class="sub-chips" id="presetChips"></div>
           </div>
 
+          <!-- Header Title -->
           <div class="form-group">
-            <label class="form-label">หัวข้อบนแถบประกาศ (เลือกคำหรือพิมพ์แก้ได้)</label>
-            <input type="text" id="inpHeader" class="form-control" value="ประกาศซ่อมบำรุง" oninput="renderCanvas()" />
+            <div class="label-row">
+              <label class="form-label">หัวข้อบนแถบประกาศ</label>
+              <div class="size-ctrl">
+                <button class="size-btn" onclick="adjSize('header', -2)">−</button>
+                <span class="size-val" id="sz_header">58</span>
+                <button class="size-btn" onclick="adjSize('header', 2)">+</button>
+              </div>
+            </div>
+            <input type="text" id="inpHeader" class="form-control" value="ประกาศซ่อมบำรุง" oninput="syncFormToState()" />
             <div class="sub-chips" id="headerChips"></div>
           </div>
 
+          <!-- Badge Text (Done Mode Only) -->
+          <div class="form-group hidden" id="doneBadgeGroup">
+            <label class="form-label" style="margin-bottom:5px;">ข้อความป้ายสีเขียวใต้หัวข้อ</label>
+            <input type="text" id="inpDoneBadge" class="form-control" value="พร้อมใช้งานตามปกติ" oninput="syncFormToState()" />
+          </div>
+
+          <!-- Subject (Multiline + Font Size) -->
           <div class="form-group">
-            <label class="form-label">เรื่อง / รายการอุปกรณ์ที่ดำเนินการ</label>
-            <input type="text" id="inpSubject" class="form-control" placeholder="เช่น ซ่อมบำรุงเครื่องปรับอากาศ / ตรวจสอบตู้ควบคุมไฟฟ้า" oninput="renderCanvas()" />
+            <div class="label-row">
+              <label class="form-label">เรื่อง / รายการอุปกรณ์ (กด Enter แบ่งบรรทัดได้)</label>
+              <div class="size-ctrl">
+                <button class="size-btn" onclick="adjSize('subject', -2)">−</button>
+                <span class="size-val" id="sz_subject">42</span>
+                <button class="size-btn" onclick="adjSize('subject', 2)">+</button>
+              </div>
+            </div>
+            <textarea id="inpSubject" class="form-control ta-sm" placeholder="เช่น ตรวจสอบและบำรุงรักษาระบบไฟฟ้าประจำอาคาร" oninput="syncFormToState()"></textarea>
+          </div>
+
+          <!-- Location (Multiline + Font Size) -->
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label">สถานที่ / พื้นที่ดำเนินการ (กด Enter แบ่งบรรทัดได้)</label>
+              <div class="size-ctrl">
+                <button class="size-btn" onclick="adjSize('location', -2)">−</button>
+                <span class="size-val" id="sz_location">34</span>
+                <button class="size-btn" onclick="adjSize('location', 2)">+</button>
+              </div>
+            </div>
+            <textarea id="inpLocation" class="form-control ta-sm" placeholder="เช่น อาคาร 76 ชั้น 2 ห้อง 204" oninput="syncFormToState()"></textarea>
+          </div>
+
+          <!-- DateTime (Multiline + Font Size) -->
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label" id="lblDateTime">วัน-เวลาที่ดำเนินการ (กด Enter แบ่งบรรทัดได้)</label>
+              <div class="size-ctrl">
+                <button class="size-btn" onclick="adjSize('datetime', -2)">−</button>
+                <span class="size-val" id="sz_datetime">34</span>
+                <button class="size-btn" onclick="adjSize('datetime', 2)">+</button>
+              </div>
+            </div>
+            <textarea id="inpDateTime" class="form-control ta-sm" placeholder="เช่น วันจันทร์ที่ 26 ธันวาคม 2569&#10;เวลา 09.00 - 12.00 น." oninput="syncFormToState()"></textarea>
+          </div>
+
+          <!-- Details (Multiline + Font Size) -->
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label">รายละเอียดเพิ่มเติม (กด Enter แบ่งบรรทัดได้)</label>
+              <div class="size-ctrl">
+                <button class="size-btn" onclick="adjSize('details', -2)">−</button>
+                <span class="size-val" id="sz_details">32</span>
+                <button class="size-btn" onclick="adjSize('details', 2)">+</button>
+              </div>
+            </div>
+            <textarea id="inpDetails" class="form-control ta-md" placeholder="เช่น กรุณาปิดเครื่องคอมพิวเตอร์และถอดปลั๊กอุปกรณ์ไฟฟ้าก่อนเวลาดำเนินการ" oninput="syncFormToState()"></textarea>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label class="form-label">สถานที่ / อาคาร / ห้อง</label>
-              <input type="text" id="inpLocation" class="form-control" placeholder="เช่น อาคารสำนักฯ ชั้น 2 ห้อง 204" oninput="renderCanvas()" />
+              <label class="form-label" style="margin-bottom:5px;">ผู้ประสานงาน / เบอร์ติดต่อ</label>
+              <input type="text" id="inpContact" class="form-control" value="คณะทำงานกลั่นกรอง ตรวจสอบ และซ่อมบำรุงอุปกรณ์" oninput="renderCanvas()" />
             </div>
             <div class="form-group">
-              <label class="form-label">เลขที่ใบงาน / อ้างอิง (ถ้ามี)</label>
+              <label class="form-label" style="margin-bottom:5px;">เลขที่ใบงาน (ถ้ามี)</label>
               <input type="text" id="inpJobNo" class="form-control" placeholder="เช่น JOB-6912-01" oninput="renderCanvas()" />
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">วัน-เวลาที่ดำเนินการ</label>
-            <input type="text" id="inpDateTime" class="form-control" placeholder="เช่น วันจันทร์ที่ 21 ธันวาคม 2569 เวลา 09.00 - 12.00 น." oninput="renderCanvas()" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">รายละเอียดเพิ่มเติม / ข้อควรระวัง</label>
-            <textarea id="inpDetails" class="form-control" placeholder="เช่น กรุณาปิดอุปกรณ์ไฟฟ้าและคอมพิวเตอร์ก่อนเวลาดังกล่าว ขออภัยในความไม่สะดวก" oninput="renderCanvas()"></textarea>
-          </div>
-
           <div class="form-row-2">
             <div class="form-group">
-              <label class="form-label">ผู้ประสานงาน / เบอร์ติดต่อ</label>
-              <input type="text" id="inpContact" class="form-control" value="คณะทำงานกลั่นกรอง ตรวจสอบ และซ่อมบำรุงอุปกรณ์" oninput="renderCanvas()" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">ตราประทับมุมขวา (Stamp)</label>
+              <label class="form-label" style="margin-bottom:5px;">ตราประทับมุมขวา (Stamp)</label>
               <select id="inpStamp" class="form-control" onchange="renderCanvas()">
                 <option value="">ไม่มีตราประทับ</option>
                 <option value="ด่วนที่สุด">ด่วนที่สุด (สีแดง)</option>
@@ -355,47 +434,39 @@
                 <option value="ดำเนินการแล้วเสร็จ">ดำเนินการแล้วเสร็จ (สีเขียว)</option>
               </select>
             </div>
-          </div>
-
-          <!-- QR Code & Attachments -->
-          <div class="form-row-2">
             <div class="form-group">
-              <label class="form-label">ลิงก์สร้าง QR Code มุมล่าง (ถ้ามี)</label>
+              <label class="form-label" style="margin-bottom:5px;">ลิงก์สร้าง QR Code มุมล่าง (ถ้ามี)</label>
               <input type="url" id="inpQrUrl" class="form-control" placeholder="https://..." oninput="renderCanvas()" />
             </div>
-            <div class="form-group">
-              <label class="form-label">แนบรูปหน้างาน (ถ้ามี)</label>
-              <div style="display:flex; gap:6px;">
-                <input type="file" id="inpPhoto" accept="image/*" class="form-control" style="padding:6px;" onchange="handlePhotoUpload(event)" />
-                <button class="btn btn-outline" style="padding:6px 10px;" onclick="clearPhoto()" title="ลบรูป">✕</button>
-              </div>
-            </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label class="form-label">ขนาดตัวอักษรเนื้อหา (<span id="fontSizeVal">34</span> px)</label>
-              <input type="range" id="inpFontSize" min="22" max="46" value="34" style="width:100%;" oninput="document.getElementById('fontSizeVal').textContent=this.value; renderCanvas();" />
+              <label class="form-label" style="margin-bottom:5px;">แนบรูปหน้างาน (ถ้ามี)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="file" id="inpPhoto" accept="image/*" class="form-control" style="padding:6px;" onchange="handlePhotoUpload(event)" />
+                <button class="btn btn-outline" style="padding:6px 12px;" onclick="clearPhoto()">ลบ</button>
+              </div>
             </div>
             <div class="form-group">
-              <label class="form-label">ใช้ภาพพื้นหลังเทมเพลตเอง (ถ้ามี)</label>
+              <label class="form-label" style="margin-bottom:5px;">ใช้ภาพหัวประกาศเองชั่วคราว</label>
               <div style="display:flex; gap:6px;">
-                <input type="file" id="inpCustomBg" accept="image/*" class="form-control" style="padding:6px;" onchange="handleCustomBg(event)" />
-                <button class="btn btn-outline" style="padding:6px 10px;" onclick="clearCustomBg()" title="กลับใช้เทมเพลตระบบ">✕</button>
+                <input type="file" id="inpCustomBanner" accept="image/*" class="form-control" style="padding:6px;" onchange="handleCustomBanner(event)" />
+                <button class="btn btn-outline" style="padding:6px 12px;" onclick="clearCustomBanner()">ล้าง</button>
               </div>
             </div>
           </div>
 
           <div class="btn-row">
-            <button class="btn btn-primary btn-full" id="btnSave" onclick="saveToSheet()">💾 บันทึกลงฐานข้อมูล (Google Sheets)</button>
+            <button class="btn btn-primary btn-full" id="btnSave" onclick="saveToSheet()">บันทึก</button>
           </div>
         </div>
 
         <!-- Right: Live Preview -->
         <div class="panel">
           <div class="mode-switch">
-            <button class="mode-btn active-notice" id="btnModeNotice" onclick="setPreviewMode('notice')">📢 ใบแจ้งประกาศ</button>
-            <button class="mode-btn" id="btnModeDone" onclick="setPreviewMode('done')">✅ ใบดำเนินการเสร็จสิ้น</button>
+            <button class="mode-btn active-notice" id="btnModeNotice" onclick="setPreviewMode('notice')">ใบแจ้งประกาศ</button>
+            <button class="mode-btn" id="btnModeDone" onclick="setPreviewMode('done')">ใบดำเนินการเสร็จสิ้น</button>
           </div>
 
           <div class="canvas-wrap">
@@ -403,11 +474,11 @@
           </div>
 
           <div class="btn-row">
-            <button class="btn btn-primary" onclick="downloadImage()">⬇️ ดาวน์โหลด PNG</button>
-            <button class="btn btn-success" onclick="copyImage()">📋 คัดลอกรูป (ส่ง LINE)</button>
-            <button class="btn btn-warning" onclick="downloadPair()">📦 โหลดคู่ (แจ้ง + เสร็จสิ้น)</button>
-            <button class="btn btn-outline" onclick="printA4()">🖨️ พิมพ์ A4 แปะหน้าห้อง</button>
-            <button class="btn btn-outline btn-full" onclick="copyCaption()">📝 คัดลอกแคปชันข้อความ (วางคู่กับรูป)</button>
+            <button class="btn btn-primary" onclick="downloadImage()">ดาวน์โหลด PNG</button>
+            <button class="btn btn-success" onclick="copyImage()">คัดลอกรูป (ส่ง LINE)</button>
+            <button class="btn btn-warning" onclick="downloadPair()">โหลดคู่ (แจ้ง + เสร็จสิ้น)</button>
+            <button class="btn btn-outline" onclick="printA4()">พิมพ์ A4 แปะหน้าห้อง</button>
+            <button class="btn btn-outline btn-full" onclick="copyCaption()">คัดลอกแคปชันข้อความ (วางคู่กับรูป)</button>
           </div>
         </div>
       </div>
@@ -417,10 +488,10 @@
     <section id="viewHistory" class="panel hidden">
       <div class="panel-title">
         <span>ประวัติประกาศทั้งหมด</span>
-        <button class="btn btn-outline" style="padding:6px 14px; font-size:0.82rem;" onclick="loadHistory()">↻ โหลดใหม่</button>
+        <button class="btn btn-outline" style="padding:6px 14px; font-size:0.82rem;" onclick="loadHistory()">โหลดใหม่</button>
       </div>
       <div class="filter-bar">
-        <input type="text" id="searchHistory" class="form-control" style="flex:1; min-width:200px;" placeholder="🔍 ค้นหาเรื่อง, สถานที่, รหัสประกาศ..." oninput="renderHistoryList()" />
+        <input type="text" id="searchHistory" class="form-control" style="flex:1; min-width:200px;" placeholder="ค้นหาเรื่อง, สถานที่, รหัสประกาศ..." oninput="renderHistoryList()" />
         <select id="filterStatus" class="form-control" style="width:auto;" onchange="renderHistoryList()">
           <option value="all">ทุกสถานะ</option>
           <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
@@ -436,7 +507,7 @@
     <section id="viewSummary" class="panel hidden">
       <div class="panel-title">
         <span>สรุปรายงานสถิติการออกประกาศ</span>
-        <button class="btn btn-outline" style="padding:6px 14px; font-size:0.82rem;" onclick="loadHistory()">↻ อัปเดตสถิติ</button>
+        <button class="btn btn-outline" style="padding:6px 14px; font-size:0.82rem;" onclick="loadHistory()">อัปเดตสถิติ</button>
       </div>
       <div class="stat-grid">
         <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">ประกาศทั้งหมด</div></div>
@@ -457,30 +528,83 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzIySOa8WFwCqOlwuo8jgB8OwXqPojG1o3f6HvCJeonRhxUboJSWu77OaXU3P-H-_HQZQ/exec";
 
+    const SVG_PATHS = {
+      general:  "M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z",
+      electric: "M13 2L3 14h7l-1 8 10-12h-7l1-8z",
+      water:    "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z",
+      internet: "M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z",
+      ac:       "M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z",
+      area:     "M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z",
+      elevator: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8.5 14h-2v-4h-1v-2.5c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5V13h-1v4zm-.5-9c-.69 0-1.25-.56-1.25-1.25S9.31 5.5 10 5.5s1.25.56 1.25 1.25S10.69 8 10 8zm5.5 7l-2.5-3h5l-2.5 3zm-2.5-5l2.5-3 2.5 3h-5z"
+    };
+
     const THEMES = {
-      general:  { name: "ซ่อมบำรุงทั่วไป", icon: "🛠️", accent: "#f97316", headers: ["ประกาศซ่อมบำรุง", "ประกาศตรวจสอบอุปกรณ์", "ประกาศปรับปรุงระบบ"] },
-      electric: { name: "ระบบไฟฟ้า", icon: "⚡", accent: "#eab308", headers: ["ประกาศงดจ่ายกระแสไฟฟ้าชั่วคราว", "ประกาศตรวจสอบระบบไฟฟ้า", "ประกาศซ่อมบำรุงระบบไฟฟ้า"] },
-      water:    { name: "ระบบน้ำประปา", icon: "💧", accent: "#06b6d4", headers: ["ประกาศงดจ่ายน้ำประปาชั่วคราว", "ประกาศซ่อมบำรุงระบบประปา"] },
-      internet: { name: "ระบบอินเทอร์เน็ต", icon: "📶", accent: "#8b5cf6", headers: ["ประกาศปิดปรับปรุงระบบอินเทอร์เน็ต", "ประกาศตรวจสอบระบบเครือข่าย"] },
-      ac:       { name: "เครื่องปรับอากาศ", icon: "❄️", accent: "#0ea5e9", headers: ["ประกาศล้างเครื่องปรับอากาศ", "ประกาศซ่อมบำรุงเครื่องปรับอากาศ", "ประกาศตรวจสอบเครื่องปรับอากาศ"] },
-      area:     { name: "งดใช้พื้นที่", icon: "🚧", accent: "#ef4444", headers: ["ประกาศงดใช้พื้นที่ชั่วคราว", "ประกาศปิดปรับปรุงอาคารสถานที่"] },
-      elevator: { name: "ลิฟต์โดยสาร", icon: "🛗", accent: "#ea580c", headers: ["ประกาศปิดปรับปรุงลิฟต์โดยสาร", "ประกาศตรวจสอบลิฟต์โดยสาร"] }
+      general:  { name: "ซ่อมบำรุงทั่วไป", accent: "#f97316", accent2: "#fb923c", grad: "linear-gradient(135deg, #f97316, #ea580c)", headers: ["ประกาศซ่อมบำรุง", "ประกาศตรวจสอบอุปกรณ์", "ประกาศปรับปรุงระบบ"] },
+      electric: { name: "ระบบไฟฟ้า", accent: "#f59e0b", accent2: "#fbbf24", grad: "linear-gradient(135deg, #f59e0b, #d97706)", headers: ["ประกาศงดจ่ายกระแสไฟฟ้าชั่วคราว", "ประกาศตรวจสอบระบบไฟฟ้า", "ประกาศซ่อมบำรุงระบบไฟฟ้า"] },
+      water:    { name: "ระบบน้ำประปา", accent: "#06b6d4", accent2: "#22d3ee", grad: "linear-gradient(135deg, #0d9488, #0f766e)", headers: ["ประกาศงดจ่ายน้ำประปาชั่วคราว", "ประกาศซ่อมบำรุงระบบประปา"] },
+      internet: { name: "ระบบอินเทอร์เน็ต", accent: "#8b5cf6", accent2: "#a78bfa", grad: "linear-gradient(135deg, #7c3aed, #5b21b6)", headers: ["ประกาศปิดปรับปรุงระบบอินเทอร์เน็ต", "ประกาศตรวจสอบระบบเครือข่าย"] },
+      ac:       { name: "เครื่องปรับอากาศ", accent: "#0ea5e9", accent2: "#38bdf8", grad: "linear-gradient(135deg, #0284c7, #0369a1)", headers: ["ประกาศล้างเครื่องปรับอากาศ", "ประกาศซ่อมบำรุงเครื่องปรับอากาศ", "ประกาศตรวจสอบเครื่องปรับอากาศ"] },
+      area:     { name: "งดใช้พื้นที่", accent: "#ef4444", accent2: "#f87171", grad: "linear-gradient(135deg, #ef4444, #b91c1c)", headers: ["ประกาศงดใช้พื้นที่ชั่วคราว", "ประกาศปิดปรับปรุงอาคารสถานที่"] },
+      elevator: { name: "ลิฟต์โดยสาร", accent: "#ea580c", accent2: "#fb923c", grad: "linear-gradient(135deg, #ea580c, #c2410c)", headers: ["ประกาศปิดปรับปรุงลิฟต์โดยสาร", "ประกาศตรวจสอบลิฟต์โดยสาร"] }
     };
 
     const PRESETS = [
-      { label: "❄️ ล้างแอร์ตามรอบ", cat: "ac", header: "ประกาศล้างเครื่องปรับอากาศ", subject: "เข้าดำเนินการล้างบำรุงรักษาเครื่องปรับอากาศประจำรอบ", details: "กรุณาจัดเก็บเอกสารสำคัญและคลุมอุปกรณ์คอมพิวเตอร์บริเวณใต้เครื่องปรับอากาศ ขออภัยในความไม่สะดวก" },
-      { label: "⚡ งดจ่ายไฟชั่วคราว", cat: "electric", header: "ประกาศงดจ่ายกระแสไฟฟ้าชั่วคราว", subject: "ตรวจสอบและบำรุงรักษาระบบไฟฟ้าประจำอาคาร", details: "กรุณาปิดเครื่องคอมพิวเตอร์และถอดปลั๊กอุปกรณ์ไฟฟ้าก่อนเวลาดำเนินการ เพื่อป้องกันความเสียหาย" },
-      { label: "💧 งดจ่ายน้ำประปา", cat: "water", header: "ประกาศงดจ่ายน้ำประปาชั่วคราว", subject: "ซ่อมบำรุงท่อประปาและตรวจสอบปั๊มน้ำ", details: "กรุณาสำรองน้ำไว้ใช้ล่วงหน้าในช่วงเวลาดังกล่าว ขออภัยในความไม่สะดวก" },
-      { label: "📶 ปรับปรุงอินเทอร์เน็ต", cat: "internet", header: "ประกาศปิดปรับปรุงระบบอินเทอร์เน็ต", subject: "ปรับปรุงอุปกรณ์กระจายสัญญาณและระบบเครือข่าย", details: "อาจไม่สามารถใช้งานอินเทอร์เน็ตและ Wi-Fi ได้ชั่วคราวในช่วงเวลาดังกล่าว" },
-      { label: "🛗 ปรับปรุงลิฟต์", cat: "elevator", header: "ประกาศปิดปรับปรุงลิฟต์โดยสาร", subject: "ตรวจสอบและบำรุงรักษาลิฟต์โดยสารตามรอบความปลอดภัย", details: "กรุณาใช้บันไดหรือลิฟต์อีกตัวเป็นการชั่วคราว ขออภัยในความไม่สะดวก" }
+      { label: "ล้างแอร์ตามรอบ", cat: "ac", header: "ประกาศล้างเครื่องปรับอากาศ", subject: "เข้าดำเนินการล้างบำรุงรักษาเครื่องปรับอากาศประจำรอบ", details: "กรุณาจัดเก็บเอกสารสำคัญและคลุมอุปกรณ์คอมพิวเตอร์บริเวณใต้เครื่องปรับอากาศ ขออภัยในความไม่สะดวก" },
+      { label: "งดจ่ายไฟชั่วคราว", cat: "electric", header: "ประกาศงดจ่ายกระแสไฟฟ้าชั่วคราว", subject: "ตรวจสอบและบำรุงรักษาระบบไฟฟ้าประจำอาคาร", details: "กรุณาปิดเครื่องคอมพิวเตอร์และถอดปลั๊กอุปกรณ์ไฟฟ้าก่อนเวลาดำเนินการ เพื่อป้องกันความเสียหาย" },
+      { label: "งดจ่ายน้ำประปา", cat: "water", header: "ประกาศงดจ่ายน้ำประปาชั่วคราว", subject: "ซ่อมบำรุงท่อประปาและตรวจสอบปั๊มน้ำ", details: "กรุณาสำรองน้ำไว้ใช้ล่วงหน้าในช่วงเวลาดังกล่าว ขออภัยในความไม่สะดวก" },
+      { label: "ปรับปรุงอินเทอร์เน็ต", cat: "internet", header: "ประกาศปิดปรับปรุงระบบอินเทอร์เน็ต", subject: "ปรับปรุงอุปกรณ์กระจายสัญญาณและระบบเครือข่าย", details: "อาจไม่สามารถใช้งานอินเทอร์เน็ตและ Wi-Fi ได้ชั่วคราวในช่วงเวลาดังกล่าว" },
+      { label: "ปรับปรุงลิฟต์โดยสาร", cat: "elevator", header: "ประกาศปิดปรับปรุงลิฟต์โดยสาร", subject: "ตรวจสอบและบำรุงรักษาลิฟต์โดยสารตามรอบความปลอดภัย", details: "กรุณาใช้บันไดหรือลิฟต์อีกตัวเป็นการชั่วคราว ขออภัยในความไม่สะดวก" }
     ];
+
+    // Preload Hybrid Graphic Banners from ./banners/ (supports .jpg and .png)
+    const BANNER_IMAGES = {};
+    function preloadBanners() {
+      const keys = [...Object.keys(THEMES), "done"];
+      keys.forEach(key => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => { BANNER_IMAGES[key] = img; renderCanvas(); };
+        img.onerror = () => {
+          const imgPng = new Image();
+          imgPng.crossOrigin = "anonymous";
+          imgPng.onload = () => { BANNER_IMAGES[key] = imgPng; renderCanvas(); };
+          imgPng.src = `./banners/${key}.png`;
+        };
+        img.src = `./banners/${key}.jpg`;
+      });
+    }
+
+    // Separate editable states for Notice vs Completed modes
+    const formState = {
+      notice: {
+        header: "ประกาศซ่อมบำรุง",
+        subject: "",
+        location: "",
+        datetime: "",
+        details: ""
+      },
+      done: {
+        header: "ประกาศดำเนินการเสร็จสิ้น",
+        badge: "พร้อมใช้งานตามปกติ",
+        subject: "",
+        location: "",
+        datetime: "",
+        details: "ขณะนี้เจ้าหน้าที่ได้ดำเนินการเสร็จสิ้นเรียบร้อยแล้ว สามารถใช้งานได้ตามปกติ ขอบคุณในความร่วมมือ",
+        editedSubject: false,
+        editedLocation: false,
+        editedDatetime: false
+      }
+    };
+
+    // Per-section font sizes
+    const fontSizes = { header: 58, subject: 42, location: 34, datetime: 34, details: 32 };
 
     let currentCat = "general";
     let previewMode = "notice";
     let editingId = null;
     let historyCache = [];
     let uploadedPhoto = null;
-    let customBgImg = null;
+    let customBannerImg = null;
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -489,11 +613,62 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
+    function adjSize(field, delta) {
+      const limits = { header: [36, 76], subject: [26, 62], location: [22, 52], datetime: [22, 52], details: [20, 48] };
+      const [min, max] = limits[field];
+      fontSizes[field] = Math.min(max, Math.max(min, fontSizes[field] + delta));
+      document.getElementById(`sz_${field}`).textContent = fontSizes[field];
+      renderCanvas();
+    }
+
+    function loadStateToForm() {
+      const isDone = previewMode === "done";
+      const st = isDone ? formState.done : formState.notice;
+      document.getElementById("inpHeader").value = st.header;
+      document.getElementById("inpSubject").value = st.subject;
+      document.getElementById("inpLocation").value = st.location;
+      document.getElementById("inpDateTime").value = st.datetime;
+      document.getElementById("inpDetails").value = st.details;
+      if (isDone) document.getElementById("inpDoneBadge").value = formState.done.badge;
+
+      document.getElementById("doneModeBanner").classList.toggle("hidden", !isDone);
+      document.getElementById("doneBadgeGroup").classList.toggle("hidden", !isDone);
+      document.getElementById("presetGroup").classList.toggle("hidden", isDone);
+      document.getElementById("headerChips").classList.toggle("hidden", isDone);
+      document.getElementById("lblDateTime").textContent = isDone
+        ? "เปิดใช้งานตามปกติตั้งแต่ (กด Enter แบ่งบรรทัดได้)"
+        : "วัน-เวลาที่ดำเนินการ (กด Enter แบ่งบรรทัดได้)";
+    }
+
+    function syncFormToState() {
+      if (previewMode === "notice") {
+        formState.notice.header = document.getElementById("inpHeader").value;
+        formState.notice.subject = document.getElementById("inpSubject").value;
+        formState.notice.location = document.getElementById("inpLocation").value;
+        formState.notice.datetime = document.getElementById("inpDateTime").value;
+        formState.notice.details = document.getElementById("inpDetails").value;
+        if (!formState.done.editedSubject) {
+          formState.done.subject = formState.notice.subject ? `ดำเนินการเรียบร้อยแล้ว:\n${formState.notice.subject}` : "";
+        }
+        if (!formState.done.editedLocation) formState.done.location = formState.notice.location;
+        if (!formState.done.editedDatetime) formState.done.datetime = formState.notice.datetime;
+      } else {
+        formState.done.header = document.getElementById("inpHeader").value;
+        formState.done.badge = document.getElementById("inpDoneBadge").value;
+        formState.done.subject = document.getElementById("inpSubject").value;
+        formState.done.location = document.getElementById("inpLocation").value;
+        formState.done.datetime = document.getElementById("inpDateTime").value;
+        formState.done.details = document.getElementById("inpDetails").value;
+        formState.done.editedSubject = true;
+        formState.done.editedLocation = true;
+        formState.done.editedDatetime = true;
+      }
+      renderCanvas();
+    }
+
     function initUI() {
       document.getElementById("catBar").innerHTML = Object.entries(THEMES).map(([key, t]) => `
-        <button class="cat-pill ${key === currentCat ? 'active' : ''}" onclick="selectCategory('${key}')">
-          <span>${t.icon}</span><span>${t.name}</span>
-        </button>
+        <button class="cat-pill ${key === currentCat ? 'active' : ''}" onclick="selectCategory('${key}')">${t.name}</button>
       `).join("");
 
       document.getElementById("presetChips").innerHTML = PRESETS.map((p, idx) => `
@@ -506,24 +681,28 @@
     function applyPreset(idx) {
       const p = PRESETS[idx];
       currentCat = p.cat;
-      document.getElementById("inpHeader").value = p.header;
-      document.getElementById("inpSubject").value = p.subject;
-      document.getElementById("inpDetails").value = p.details;
+      formState.notice.header = p.header;
+      formState.notice.subject = p.subject;
+      formState.notice.details = p.details;
+      formState.done.editedSubject = false;
+      formState.done.subject = `ดำเนินการเรียบร้อยแล้ว:\n${p.subject}`;
       initUI();
+      loadStateToForm();
       renderCanvas();
       showToast("เติมข้อความสำเร็จรูปแล้ว");
     }
 
     function selectCategory(key) {
       currentCat = key;
-      document.getElementById("inpHeader").value = THEMES[key].headers[0];
+      formState.notice.header = THEMES[key].headers[0];
       initUI();
+      if (previewMode === "notice") document.getElementById("inpHeader").value = formState.notice.header;
       renderCanvas();
     }
 
     function renderHeaderChips() {
       document.getElementById("headerChips").innerHTML = THEMES[currentCat].headers.map(h => `
-        <span class="chip" onclick="document.getElementById('inpHeader').value='${h}'; renderCanvas();">${h}</span>
+        <span class="chip" onclick="formState.notice.header='${h}'; document.getElementById('inpHeader').value='${h}'; renderCanvas();">${h}</span>
       `).join("");
     }
 
@@ -541,6 +720,7 @@
       previewMode = mode;
       document.getElementById("btnModeNotice").className = "mode-btn " + (mode === "notice" ? "active-notice" : "");
       document.getElementById("btnModeDone").className = "mode-btn " + (mode === "done" ? "active-done" : "");
+      loadStateToForm();
       renderCanvas();
     }
 
@@ -553,35 +733,42 @@
     }
     function clearPhoto() { uploadedPhoto = null; document.getElementById("inpPhoto").value = ""; renderCanvas(); }
 
-    function handleCustomBg(e) {
+    function handleCustomBanner(e) {
       const file = e.target.files[0];
       if (!file) return;
       const img = new Image();
-      img.onload = () => { customBgImg = img; renderCanvas(); };
+      img.onload = () => { customBannerImg = img; renderCanvas(); };
       img.src = URL.createObjectURL(file);
     }
-    function clearCustomBg() { customBgImg = null; document.getElementById("inpCustomBg").value = ""; renderCanvas(); }
+    function clearCustomBanner() { customBannerImg = null; document.getElementById("inpCustomBanner").value = ""; renderCanvas(); }
 
-    // ===== Canvas Helpers =====
-    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    // ===== Thai Word-Boundary Text Wrapper (Intl.Segmenter) =====
+    const thaiSegmenter = (typeof Intl !== "undefined" && Intl.Segmenter)
+      ? new Intl.Segmenter("th", { granularity: "word" })
+      : null;
+
+    function getWrappedLines(ctx, text, maxWidth) {
       const paragraphs = String(text || "").split("\n");
-      let currY = y;
+      const lines = [];
       paragraphs.forEach(p => {
+        if (!p) { lines.push(""); return; }
+        const tokens = thaiSegmenter
+          ? Array.from(thaiSegmenter.segment(p), s => s.segment)
+          : p.split(/(\s+)/);
+
         let line = "";
-        for (let i = 0; i < p.length; i++) {
-          const testLine = line + p[i];
-          if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-            ctx.fillText(line, x, currY);
-            line = p[i];
-            currY += lineHeight;
+        for (const token of tokens) {
+          const testLine = line + token;
+          if (ctx.measureText(testLine).width > maxWidth && line.trim() !== "") {
+            lines.push(line.trimEnd());
+            line = token.trimStart();
           } else {
             line = testLine;
           }
         }
-        ctx.fillText(line, x, currY);
-        currY += lineHeight;
+        if (line !== "") lines.push(line.trimEnd());
       });
-      return currY;
+      return lines;
     }
 
     function roundRect(ctx, x, y, w, h, r) {
@@ -594,6 +781,20 @@
       ctx.closePath();
     }
 
+    function drawCoverImage(ctx, img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
     function renderCanvas(forceMode = null) {
       const canvas = document.getElementById("posterCanvas");
       const ratio = document.getElementById("ratioSelect").value;
@@ -604,177 +805,295 @@
       const W = canvas.width, H = canvas.height;
       const ctx = canvas.getContext("2d");
       const theme = THEMES[currentCat];
-      const isDone = (forceMode || previewMode) === "done";
+      const mode = forceMode || previewMode;
+      const isDone = mode === "done";
+      const st = isDone ? formState.done : formState.notice;
       const accent = isDone ? "#10b981" : theme.accent;
+      const accent2 = isDone ? "#34d399" : theme.accent2;
       const navy = "#0f2544";
 
-      const headerH = ratio === "16:9" ? 185 : (ratio === "1:1" ? 225 : 265);
+      const headerH = ratio === "16:9" ? 210 : (ratio === "1:1" ? 250 : 290);
       const footerH = ratio === "16:9" ? 105 : 135;
 
-      if (customBgImg) {
-        ctx.drawImage(customBgImg, 0, 0, W, H);
+      // Soft Clean Background
+      ctx.fillStyle = "#eef2f6";
+      ctx.fillRect(0, 0, W, H);
+
+      // ===== 1. Hybrid Graphic Header Banner =====
+      const bannerImg = customBannerImg || BANNER_IMAGES[isDone ? "done" : currentCat];
+      if (bannerImg) {
+        drawCoverImage(ctx, bannerImg, 0, 0, W, headerH);
       } else {
-        // Background
-        ctx.fillStyle = "#f1f5f9";
-        ctx.fillRect(0, 0, W, H);
-
-        // Header Banner
-        ctx.fillStyle = navy;
+        // Fallback gradient if banner image not uploaded yet
+        const grad = ctx.createLinearGradient(0, 0, W, headerH);
+        grad.addColorStop(0, "#0b1c36");
+        grad.addColorStop(0.5, "#11284b");
+        grad.addColorStop(1, "#09172e");
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, headerH);
-
-        // Decorative geometric accents + theme icon watermark
-        ctx.save();
-        ctx.fillStyle = accent;
-        ctx.globalAlpha = 0.2;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(240, 0); ctx.lineTo(150, headerH); ctx.lineTo(0, headerH); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(W - 180, 0); ctx.lineTo(W, 0); ctx.lineTo(W, headerH); ctx.lineTo(W - 260, headerH); ctx.closePath(); ctx.fill();
-        ctx.globalAlpha = 0.25;
-        ctx.font = `120px sans-serif`;
-        ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.fillText(isDone ? "✅" : theme.icon, 42, headerH / 2);
-        ctx.textAlign = "right";
-        ctx.fillText(isDone ? "🛠️" : theme.icon, W - 42, headerH / 2);
-        ctx.restore();
-
         ctx.fillStyle = accent;
         ctx.fillRect(0, headerH - 12, W, 12);
-
-        // Header Title
-        const headerText = isDone ? "ประกาศดำเนินการเสร็จสิ้น" : (document.getElementById("inpHeader").value || "ประกาศซ่อมบำรุง");
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        let hFontSize = headerText.length > 26 ? 50 : (ratio === "16:9" ? 56 : 64);
-        ctx.font = `700 ${hFontSize}px Prompt, sans-serif`;
-        ctx.fillText(headerText, W / 2, isDone ? headerH * 0.38 : headerH * 0.50);
-
-        if (isDone) {
-          const bw = 380, bh = 58;
-          roundRect(ctx, W / 2 - bw / 2, headerH * 0.57, bw, bh, 29);
-          ctx.fillStyle = "#10b981"; ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "700 32px Prompt, sans-serif";
-          ctx.fillText("✓ พร้อมใช้งานตามปกติ", W / 2, headerH * 0.57 + bh / 2 + 1);
-        }
-
-        // Footer Bar
-        ctx.fillStyle = navy;
-        ctx.fillRect(0, H - footerH, W, footerH);
-        ctx.fillStyle = accent;
-        ctx.fillRect(0, H - footerH, W, 9);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.font = `600 ${ratio === "16:9" ? 28 : 31}px Prompt, sans-serif`;
-        ctx.fillText("คณะทำงานกลั่นกรอง ตรวจสอบ และซ่อมบำรุงอุปกรณ์", W / 2, H - footerH + footerH * 0.42);
-        ctx.font = `400 ${ratio === "16:9" ? 24 : 27}px Prompt, sans-serif`;
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText("สำนักพัฒนาเทคนิคศึกษา", W / 2, H - footerH + footerH * 0.76);
-
-        // Central White Card
-        const pad = ratio === "16:9" ? 42 : 52;
-        const cardY = headerH + 30;
-        const cardH = H - headerH - footerH - 60;
-        roundRect(ctx, pad, cardY, W - pad * 2, cardH, 26);
-        ctx.fillStyle = "#ffffff"; ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = "#cbd5e1"; ctx.stroke();
       }
 
-      // ===== Draw Text & Elements inside Card =====
-      const pad = ratio === "16:9" ? 42 : 52;
-      const cardY = headerH + 30;
-      const cardH = H - headerH - footerH - 60;
+      // Two-Tone Header Title
+      const rawHeader = st.header || (isDone ? "ประกาศดำเนินการเสร็จสิ้น" : "ประกาศซ่อมบำรุง");
+      let hFontSize = fontSizes.header;
+      ctx.font = `700 ${hFontSize}px Prompt, sans-serif`;
+      const maxHeaderW = W - 260;
+      while (ctx.measureText(rawHeader).width > maxHeaderW && hFontSize > 30) {
+        hFontSize -= 2;
+        ctx.font = `700 ${hFontSize}px Prompt, sans-serif`;
+      }
+      ctx.textBaseline = "middle";
+      const titleY = (isDone && st.badge) ? headerH * 0.37 : headerH * 0.49;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.45)";
+      ctx.shadowBlur = 12;
+      if (rawHeader.startsWith("ประกาศ") && rawHeader.length > 6) {
+        const p1 = "ประกาศ";
+        const p2 = rawHeader.slice(6);
+        const w1 = ctx.measureText(p1).width;
+        const w2 = ctx.measureText(p2).width;
+        const startX = (W - (w1 + w2)) / 2;
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(p1, startX, titleY);
+        ctx.fillStyle = accent2;
+        ctx.fillText(p2, startX + w1, titleY);
+      } else {
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(rawHeader, W / 2, titleY);
+      }
+      ctx.restore();
+
+      // Editable Green Pill Badge for Completed Mode
+      if (isDone && st.badge) {
+        ctx.font = "700 30px Prompt, sans-serif";
+        const bw = Math.max(320, ctx.measureText(st.badge).width + 80);
+        const bh = 54;
+        roundRect(ctx, W / 2 - bw / 2, headerH * 0.58, bw, bh, 27);
+        ctx.fillStyle = "#10b981";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.fillText(st.badge, W / 2, headerH * 0.58 + bh / 2 + 1);
+      }
+
+      // ===== 2. Footer Bar =====
+      ctx.fillStyle = "#0b1c36";
+      ctx.fillRect(0, H - footerH, W, footerH);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, H - footerH, W, 9);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.font = `600 ${ratio === "16:9" ? 28 : 31}px Prompt, sans-serif`;
+      ctx.fillText("คณะทำงานกลั่นกรอง ตรวจสอบ และซ่อมบำรุงอุปกรณ์", W / 2, H - footerH + footerH * 0.42);
+      ctx.font = `400 ${ratio === "16:9" ? 24 : 26}px Prompt, sans-serif`;
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("สำนักพัฒนาเทคนิคศึกษา", W / 2, H - footerH + footerH * 0.76);
+
+      // ===== 3. Central White Card =====
+      const pad = ratio === "16:9" ? 42 : 50;
+      const cardY = headerH + 28;
+      const cardH = H - headerH - footerH - 56;
+      ctx.save();
+      ctx.shadowColor = "rgba(15, 37, 68, 0.08)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      roundRect(ctx, pad, cardY, W - pad * 2, cardH, 26);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.restore();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#dde5ee";
+      ctx.stroke();
+
+      // ===== 4. Measure & Auto-Center Content =====
       const contentX = pad + 52;
       const qrUrl = document.getElementById("inpQrUrl").value.trim();
-      const maxW = W - (pad + 52) * 2 - (qrUrl && ratio === "16:9" ? 200 : 0);
-      const baseSize = parseInt(document.getElementById("inpFontSize").value, 10);
+      const maxW = W - (pad + 52) * 2 - (qrUrl && ratio === "16:9" ? 195 : 0);
 
-      let y = cardY + 56;
+      const jobNo = document.getElementById("inpJobNo").value.trim();
+      const subjectText = st.subject || "ระบุรายการอุปกรณ์หรือเรื่องที่ดำเนินการ";
+      const locationVal = st.location.trim();
+      const dateTimeVal = st.datetime.trim();
+      const detailsVal = st.details.trim();
+
+      const szSubj = fontSizes.subject;
+      const szLoc = fontSizes.location;
+      const szDt = fontSizes.datetime;
+      const szDet = fontSizes.details;
+
+      ctx.font = `700 ${szSubj}px Prompt, sans-serif`;
+      const subjLines = getWrappedLines(ctx, subjectText, maxW);
+      const subjH = subjLines.length * (szSubj * 1.42);
+
+      ctx.font = `500 ${szLoc}px Prompt, sans-serif`;
+      const locLines = locationVal ? getWrappedLines(ctx, locationVal, maxW - 46) : [];
+      const locLblSz = Math.round(szLoc * 0.78);
+      const locBoxH = locLines.length ? (22 * 2 + locLblSz * 1.35 + locLines.length * (szLoc * 1.38)) : 0;
+
+      ctx.font = `500 ${szDt}px Prompt, sans-serif`;
+      const dtLines = dateTimeVal ? getWrappedLines(ctx, dateTimeVal, maxW - 46) : [];
+      const dtLblSz = Math.round(szDt * 0.78);
+      const dtBoxH = dtLines.length ? (22 * 2 + dtLblSz * 1.35 + dtLines.length * (szDt * 1.38)) : 0;
+
+      ctx.font = `400 ${szDet}px Prompt, sans-serif`;
+      const detLines = detailsVal ? getWrappedLines(ctx, detailsVal, maxW - 8) : [];
+      const detLblSz = Math.round(szDet * 0.85);
+      const detH = detLines.length ? (detLblSz * 1.4 + detLines.length * (szDet * 1.42)) : 0;
+
+      const photoH = uploadedPhoto ? 220 : 0;
+
+      const totalContentH =
+        54 + subjH + 34 +
+        (locBoxH ? locBoxH + 18 : 0) +
+        (dtBoxH ? dtBoxH + 18 : 0) +
+        (detH ? detH + 18 : 0) +
+        (photoH ? photoH + 14 : 0);
+
+      const usableH = cardH - 106;
+      let y = cardY + Math.max(42, (usableH - totalContentH) / 2);
+
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
 
-      // Category Tag + Job No
-      const jobNo = document.getElementById("inpJobNo").value.trim();
+      // Category Pill + Job No
+      ctx.font = "600 24px Prompt, sans-serif";
+      const catW = ctx.measureText(theme.name).width + 36;
+      roundRect(ctx, contentX, y, catW, 40, 20);
+      ctx.fillStyle = accent + "1A";
+      ctx.fill();
       ctx.fillStyle = accent;
-      ctx.font = `600 ${Math.round(baseSize * 0.85)}px Prompt, sans-serif`;
-      ctx.fillText(`${theme.icon}  ${theme.name}${jobNo ? `   |   เลขที่: ${jobNo}` : ""}`, contentX, y);
-      y += baseSize * 1.45;
+      ctx.fillText(theme.name, contentX + 18, y + 7);
+
+      if (jobNo) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "500 23px Prompt, sans-serif";
+        ctx.fillText(`เลขที่ใบงาน: ${jobNo}`, contentX + catW + 16, y + 7);
+      }
+      y += 56;
 
       // Subject
-      const subject = document.getElementById("inpSubject").value || "ระบุรายการอุปกรณ์หรือเรื่องที่ดำเนินการ";
       ctx.fillStyle = navy;
-      ctx.font = `700 ${Math.round(baseSize * 1.22)}px Prompt, sans-serif`;
-      y = wrapText(ctx, isDone ? `ดำเนินการเรียบร้อยแล้ว: ${subject}` : subject, contentX, y, maxW, baseSize * 1.55);
-      y += 14;
+      ctx.font = `700 ${szSubj}px Prompt, sans-serif`;
+      subjLines.forEach(line => { ctx.fillText(line, contentX, y); y += szSubj * 1.42; });
+      y += 10;
 
+      // Divider
       ctx.fillStyle = "#e2e8f0";
       ctx.fillRect(contentX, y, maxW, 3);
+      ctx.fillStyle = accent;
+      ctx.fillRect(contentX, y, 110, 3);
       y += 24;
 
-      const drawRow = (label, val) => {
-        if (!val) return;
+      // Info Box Helper
+      const drawInfoBox = (label, lblSz, lines, valSz, boxH) => {
+        if (!lines.length) return;
+        roundRect(ctx, contentX, y, maxW, boxH, 16);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.stroke();
+
+        roundRect(ctx, contentX, y, 8, boxH, 4);
         ctx.fillStyle = accent;
-        ctx.font = `600 ${Math.round(baseSize * 0.88)}px Prompt, sans-serif`;
-        ctx.fillText(label, contentX, y);
-        y += baseSize * 1.2;
+        ctx.fill();
+
+        let iy = y + 22;
+        ctx.fillStyle = accent;
+        ctx.font = `600 ${lblSz}px Prompt, sans-serif`;
+        ctx.fillText(label, contentX + 28, iy);
+        iy += lblSz * 1.35;
+
         ctx.fillStyle = "#1e293b";
-        ctx.font = `400 ${baseSize}px Prompt, sans-serif`;
-        y = wrapText(ctx, val, contentX, y, maxW, baseSize * 1.4);
-        y += 18;
+        ctx.font = `500 ${valSz}px Prompt, sans-serif`;
+        lines.forEach(line => { ctx.fillText(line, contentX + 28, iy); iy += valSz * 1.38; });
+        y += boxH + 18;
       };
 
-      drawRow("📍 สถานที่ / พื้นที่ดำเนินการ", document.getElementById("inpLocation").value);
-      drawRow(isDone ? "🕒 เปิดใช้งานตามปกติตั้งแต่" : "🕒 วัน-เวลาที่ดำเนินการ", document.getElementById("inpDateTime").value);
-      drawRow("📌 รายละเอียดเพิ่มเติม", isDone ? "ขณะนี้เจ้าหน้าที่ได้ดำเนินการเสร็จสิ้นเรียบร้อยแล้ว สามารถใช้งานได้ตามปกติ ขอบคุณในความร่วมมือ" : document.getElementById("inpDetails").value);
+      drawInfoBox("สถานที่ / พื้นที่ดำเนินการ", locLblSz, locLines, szLoc, locBoxH);
+      drawInfoBox(isDone ? "เปิดใช้งานตามปกติตั้งแต่" : "วัน-เวลาที่ดำเนินการ", dtLblSz, dtLines, szDt, dtBoxH);
+
+      // Details
+      if (detLines.length) {
+        ctx.fillStyle = navy;
+        ctx.font = `600 ${detLblSz}px Prompt, sans-serif`;
+        ctx.fillText("รายละเอียดเพิ่มเติม", contentX, y);
+        y += detLblSz * 1.4;
+        ctx.fillStyle = "#334155";
+        ctx.font = `400 ${szDet}px Prompt, sans-serif`;
+        detLines.forEach(line => { ctx.fillText(line, contentX, y); y += szDet * 1.42; });
+        y += 16;
+      }
 
       // Attached Photo
       if (uploadedPhoto) {
-        const availH = (cardY + cardH - 90) - y;
-        if (availH > 120) {
-          const imgH = Math.min(availH, 320);
-          const imgW = Math.min(maxW - (qrUrl ? 210 : 0), imgH * (uploadedPhoto.width / uploadedPhoto.height));
+        const availH = (cardY + cardH - 96) - y;
+        if (availH > 90) {
+          const imgH = Math.min(availH, 220);
+          const imgW = Math.min(maxW - (qrUrl ? 190 : 0), imgH * (uploadedPhoto.width / uploadedPhoto.height));
           ctx.save();
-          roundRect(ctx, contentX, y, imgW, imgH, 16);
+          roundRect(ctx, contentX, y, imgW, imgH, 14);
           ctx.clip();
           ctx.drawImage(uploadedPhoto, contentX, y, imgW, imgH);
           ctx.restore();
         }
       }
 
-      // QR Code (Bottom Right of Card)
+      // QR Code
       if (qrUrl && typeof QRious !== "undefined") {
-        const qrSize = 160;
+        const qrSize = 148;
         const qr = new QRious({ value: qrUrl, size: qrSize, foreground: navy });
-        const qx = W - pad - qrSize - 42;
+        const qx = W - pad - qrSize - 40;
         const qy = cardY + cardH - qrSize - 56;
         ctx.drawImage(qr.canvas, qx, qy, qrSize, qrSize);
         ctx.fillStyle = "#64748b";
-        ctx.font = "500 20px Prompt, sans-serif";
+        ctx.font = "500 18px Prompt, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("สแกนดูรายละเอียด", qx + qrSize / 2, qy + qrSize + 8);
+        ctx.fillText("สแกนดูรายละเอียด", qx + qrSize / 2, qy + qrSize + 6);
         ctx.textAlign = "left";
       }
 
-      // Contact & Thai Date at Bottom of Card
-      const contact = document.getElementById("inpContact").value;
+      // Bottom Coordinator + Date (Auto-Fit, Never Overflows)
+      const contact = document.getElementById("inpContact").value.trim();
       const thaiDate = new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
-      ctx.fillStyle = "#64748b";
-      ctx.font = `400 ${Math.round(baseSize * 0.72)}px Prompt, sans-serif`;
-      ctx.fillText(`${contact ? `ผู้ประสานงาน: ${contact}  •  ` : ""}วันที่ประกาศ: ${thaiDate}`, contentX, cardY + cardH - 48);
+      const footMaxW = W - (pad + 52) * 2 - (qrUrl ? 185 : 0);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(contentX, cardY + cardH - 72, footMaxW, 1.5);
 
-      // Stamp Overlay (Top Right of Card)
+      const leftTxt = contact ? `ผู้ประสานงาน: ${contact}` : "";
+      const rightTxt = `วันที่ประกาศ: ${thaiDate}`;
+      let footSz = 22;
+      ctx.font = `400 ${footSz}px Prompt, sans-serif`;
+      while ((ctx.measureText(leftTxt).width + ctx.measureText(rightTxt).width + 32) > footMaxW && footSz > 15) {
+        footSz -= 1;
+        ctx.font = `400 ${footSz}px Prompt, sans-serif`;
+      }
+      ctx.fillStyle = "#64748b";
+      ctx.textAlign = "left";
+      ctx.fillText(leftTxt, contentX, cardY + cardH - 52);
+      ctx.textAlign = "right";
+      ctx.fillText(rightTxt, contentX + footMaxW, cardY + cardH - 52);
+      ctx.textAlign = "left";
+
+      // Stamp Overlay
       const stampText = document.getElementById("inpStamp").value;
       if (stampText) {
         ctx.save();
         ctx.translate(W - pad - 165, cardY + 95);
-        ctx.rotate(-0.22);
+        ctx.rotate(-0.2);
         const sColor = stampText === "ด่วนที่สุด" ? "#dc2626" : (stampText === "ดำเนินการแล้วเสร็จ" ? "#059669" : "#d97706");
         ctx.strokeStyle = sColor;
         ctx.fillStyle = sColor;
         ctx.lineWidth = 6;
-        roundRect(ctx, -140, -34, 280, 68, 12);
+        roundRect(ctx, -142, -34, 284, 68, 12);
         ctx.stroke();
-        ctx.font = "700 30px Prompt, sans-serif";
+        ctx.font = "700 29px Prompt, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(stampText, 0, 2);
@@ -824,9 +1143,8 @@
     }
 
     async function copyCaption() {
-      const isDone = previewMode === "done";
-      const header = isDone ? "✅ ประกาศดำเนินการเสร็จสิ้น (พร้อมใช้งาน)" : `📢 ${document.getElementById("inpHeader").value}`;
-      const text = `${header}\nเรื่อง: ${document.getElementById("inpSubject").value || "-"}\nสถานที่: ${document.getElementById("inpLocation").value || "-"}\nวัน-เวลา: ${document.getElementById("inpDateTime").value || "-"}${document.getElementById("inpDetails").value ? `\nรายละเอียด: ${document.getElementById("inpDetails").value}` : ""}\n\nคณะทำงานกลั่นกรอง ตรวจสอบ และซ่อมบำรุงอุปกรณ์\nสำนักพัฒนาเทคนิคศึกษา`;
+      const st = previewMode === "done" ? formState.done : formState.notice;
+      const text = `${st.header}\nเรื่อง: ${st.subject || "-"}\nสถานที่: ${st.location || "-"}\nวัน-เวลา: ${st.datetime || "-"}${st.details ? `\nรายละเอียด: ${st.details}` : ""}\n\nคณะทำงานกลั่นกรอง ตรวจสอบ และซ่อมบำรุงอุปกรณ์\nสำนักพัฒนาเทคนิคศึกษา`;
       await navigator.clipboard.writeText(text);
       showToast("คัดลอกแคปชันข้อความแล้ว");
     }
@@ -837,15 +1155,15 @@
         action: editingId ? "update" : "create",
         id: editingId,
         category: currentCat,
-        header_title: document.getElementById("inpHeader").value,
-        subject: document.getElementById("inpSubject").value,
-        location: document.getElementById("inpLocation").value,
-        datetime_text: document.getElementById("inpDateTime").value,
-        details: document.getElementById("inpDetails").value,
+        header_title: formState.notice.header,
+        subject: formState.notice.subject,
+        location: formState.notice.location,
+        datetime_text: formState.notice.datetime,
+        details: formState.notice.details,
         contact: document.getElementById("inpContact").value,
-        created_by: "นราธิป พัฒนาดิสัย"
+        created_by: "คณะทำงานฯ"
       };
-      showToast(editingId ? "กำลังอัปเดตข้อมูล..." : "กำลังบันทึกข้อมูล...");
+      showToast(editingId ? "กำลังอัปเดต..." : "กำลังบันทึก...");
       try {
         const res = await fetch(API_URL, {
           method: "POST",
@@ -898,13 +1216,13 @@
               <strong>${item.header_title}</strong>
               <span class="status-badge ${item.status === 'เสร็จสิ้น' ? 'status-done' : 'status-pending'}">${item.status}</span>
             </div>
-            <div style="font-size:0.9rem;">${item.subject || '-'} | 📍 ${item.location || '-'}</div>
-            <div style="font-size:0.78rem; color:var(--muted);">รหัส: ${item.id} • 🕒 ${item.datetime_text || '-'}</div>
+            <div style="font-size:0.9rem;">${item.subject || '-'} | สถานที่: ${item.location || '-'}</div>
+            <div style="font-size:0.78rem; color:var(--muted);">รหัส: ${item.id} • วัน-เวลา: ${item.datetime_text || '-'}</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;" onclick="editItem('${item.id}')">✏️ แก้ไข</button>
-            <button class="btn btn-success" style="padding:7px 12px; font-size:0.8rem;" onclick="completeAndPreview('${item.id}')">✅ ปิดงาน</button>
-            <button class="btn btn-danger" style="padding:7px 12px; font-size:0.8rem;" onclick="deleteItem('${item.id}')">🗑️ ลบ</button>
+            <button class="btn btn-outline" style="padding:7px 14px; font-size:0.8rem;" onclick="editItem('${item.id}')">แก้ไข</button>
+            <button class="btn btn-success" style="padding:7px 14px; font-size:0.8rem;" onclick="completeAndPreview('${item.id}')">ปิดงาน</button>
+            <button class="btn btn-danger" style="padding:7px 14px; font-size:0.8rem;" onclick="deleteItem('${item.id}')">ลบ</button>
           </div>
         </div>
       `).join("");
@@ -919,11 +1237,15 @@
 
       document.getElementById("catStatGrid").innerHTML = Object.entries(THEMES).map(([key, t]) => {
         const count = historyCache.filter(x => x.category === key).length;
-        return `<div class="stat-card" style="padding:14px;">
-          <div style="font-size:1.5rem;">${t.icon}</div>
-          <div class="stat-num" style="font-size:1.4rem;">${count}</div>
-          <div class="stat-label">${t.name}</div>
-        </div>`;
+        return `
+          <div class="cat-stat-card" style="background:${t.grad};">
+            <div class="cat-stat-num">${count}</div>
+            <div class="cat-stat-name">${t.name}</div>
+            <svg class="cat-stat-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="${SVG_PATHS[key]}"/>
+            </svg>
+          </div>
+        `;
       }).join("");
     }
 
@@ -932,15 +1254,15 @@
       if (!item) return;
       editingId = item.id;
       currentCat = THEMES[item.category] ? item.category : "general";
-      document.getElementById("inpHeader").value = item.header_title || "";
-      document.getElementById("inpSubject").value = item.subject || "";
-      document.getElementById("inpLocation").value = item.location || "";
-      document.getElementById("inpDateTime").value = item.datetime_text || "";
-      document.getElementById("inpDetails").value = item.details || "";
+      formState.notice.header = item.header_title || "";
+      formState.notice.subject = item.subject || "";
+      formState.notice.location = item.location || "";
+      formState.notice.datetime = item.datetime_text || "";
+      formState.notice.details = item.details || "";
       document.getElementById("inpContact").value = item.contact || "";
       document.getElementById("editIdLabel").textContent = editingId;
       document.getElementById("editBanner").classList.remove("hidden");
-      document.getElementById("btnSave").textContent = "💾 อัปเดตข้อมูลประกาศ";
+      document.getElementById("btnSave").textContent = "อัปเดต";
       initUI();
       switchTab("create");
       setPreviewMode("notice");
@@ -949,7 +1271,7 @@
     function cancelEdit() {
       editingId = null;
       document.getElementById("editBanner").classList.add("hidden");
-      document.getElementById("btnSave").textContent = "💾 บันทึกลงฐานข้อมูล (Google Sheets)";
+      document.getElementById("btnSave").textContent = "บันทึก";
     }
 
     async function deleteItem(id) {
@@ -978,11 +1300,19 @@
         });
       }
       currentCat = THEMES[item.category] ? item.category : "general";
-      document.getElementById("inpHeader").value = item.header_title || "";
-      document.getElementById("inpSubject").value = item.subject || "";
-      document.getElementById("inpLocation").value = item.location || "";
-      document.getElementById("inpDateTime").value = new Date().toLocaleString("th-TH");
-      document.getElementById("inpDetails").value = item.details || "";
+      formState.notice.header = item.header_title || "";
+      formState.notice.subject = item.subject || "";
+      formState.notice.location = item.location || "";
+      formState.notice.datetime = item.datetime_text || "";
+      formState.notice.details = item.details || "";
+
+      formState.done.subject = `ดำเนินการเรียบร้อยแล้ว:\n${item.subject || ""}`;
+      formState.done.location = item.location || "";
+      formState.done.datetime = new Date().toLocaleString("th-TH");
+      formState.done.editedSubject = true;
+      formState.done.editedLocation = true;
+      formState.done.editedDatetime = true;
+
       document.getElementById("inpContact").value = item.contact || "";
       cancelEdit();
       initUI();
@@ -991,7 +1321,12 @@
       showToast("ปิดงานและสร้างใบดำเนินการเสร็จสิ้นเรียบร้อยแล้ว");
     }
 
-    document.fonts.ready.then(() => { initUI(); renderCanvas(); });
+    document.fonts.ready.then(() => {
+      initUI();
+      loadStateToForm();
+      preloadBanners();
+      renderCanvas();
+    });
   </script>
 </body>
 </html>
